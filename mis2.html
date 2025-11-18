@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessory Store</title>
+
+  <!-- INTERNAL CSS -->
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f8f8;
+    }
+
+    /* Header with background */
+    header {
+      background-image: url("https://images.unsplash.com/photo-1542834759-5e5b006a0877");
+      background-size: cover;
+      background-position: center;
+      padding: 70px 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    header * { position: relative; z-index: 2; }
+
+    .logo {
+      width: 85px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    header p {
+      margin-top: 5px;
+      font-size: 1.2rem;
+    }
+
+    /* Search Bar */
+    .search-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .search-container input {
+      width: 60%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #bbb;
+      font-size: 1rem;
+    }
+
+    /* Product Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: scale(1.03);
+    }
+
+    .product img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .price {
+      color: #0077b6;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* Add to Cart Button */
+    .btn {
+      margin-top: 10px;
+      padding: 10px;
+      background: #ffb703;
+      border: none;
+      width: 100%;
+      color: white;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff9900;
+    }
+
+    /* Modal Preview */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      width: 320px;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .modal img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 7px;
+    }
+
+    .close {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #d00000;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffb703;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    .footer-icons img {
+      width: 40px;
+      margin: 0 10px;
+      filter: invert(1);
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .gallery { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 768px) {
+      .gallery { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery { grid-template-columns: 1fr; }
+      .search-container input {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img class="logo" src="https://cdn-icons-png.flaticon.com/512/891/891462.png">
+    <h1>Accessory Store</h1>
+    <p>Your Style • Your Fashion • Your Accessories</p>
+  </header>
+
+  <!-- SEARCH BAR -->
+  <div class="search-container">
+    <input type="text" id="searchBar" placeholder="Search accessories..." onkeyup="searchProducts()">
+  </div>
+
+  <!-- PRODUCT GALLERY -->
+  <main>
+    <section class="gallery" id="gallery">
+
+      <!-- PRODUCT CARDS (ALL IMAGES ADDED) -->
+
+      <div class="product" onclick="openModal('Leather Wallet','https://images.unsplash.com/photo-1612815154858-60aa4b7a1d44')">
+        <img src="https://images.unsplash.com/photo-1612815154858-60aa4b7a1d44">
+        <div class="product-info">
+          <h2>Leather Wallet</h2>
+          <p>Premium handmade leather wallet.</p>
+          <span class="price">$35.00</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Stylish Watch','https://images.unsplash.com/photo-1524805444758-089113d48a6d')">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d">
+        <div class="product-info">
+          <h2>Stylish Watch</h2>
+          <p>Water-resistant design + leather strap.</p>
+          <span class="price">$89.99</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Sunglasses','https://images.unsplash.com/photo-1518544801958-efcbf8a7ec10')">
+        <img src="https://images.unsplash.com/photo-1518544801958-efcbf8a7ec10">
+        <div class="product-info">
+          <h2>Classic Sunglasses</h2>
+          <p>Polarized & UV-protected.</p>
+          <span class="price">$25.00</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Gold-Plated Necklace','https://images.unsplash.com/photo-1617038223263-14b4d685f179')">
+        <img src="https://images.unsplash.com/photo-1617038223263-14b4d685f179">
+        <div class="product-info">
+          <h2>Gold-Plated Necklace</h2>
+          <p>Perfect for parties.</p>
+          <span class="price">$49.50</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Beaded Bracelet','https://images.unsplash.com/photo-1600180758890-6d57a9a875cf')">
+        <img src="https://images.unsplash.com/photo-1600180758890-6d57a9a875cf">
+        <div class="product-info">
+          <h2>Beaded Bracelet</h2>
+          <p>Natural gemstone beads.</p>
+          <span class="price">$18.00</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Mini Backpack','https://images.unsplash.com/photo-1500336624523-d727130c3328')">
+        <img src="https://images.unsplash.com/photo-1500336624523-d727130c3328">
+        <div class="product-info">
+          <h2>Mini Backpack</h2>
+          <p>Eco-friendly stylish bag.</p>
+          <span class="price">$42.00</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Silver Earrings','https://images.unsplash.com/photo-1600185365312-55e6d1c3c440')">
+        <img src="https://images.unsplash.com/photo-1600185365312-55e6d1c3c440">
+        <div class="product-info">
+          <h2>Silver Earrings</h2>
+          <p>Minimalist elegant look.</p>
+          <span class="price">$29.99</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product" onclick="openModal('Casual Cap','https://images.unsplash.com/photo-1620799139449-346e1f3b46c2')">
+        <img src="https://images.unsplash.com/photo-1620799139449-346e1f3b46c2">
+        <div class="product-info">
+          <h2>Casual Cap</h2>
+          <p>Adjustable cotton cap.</p>
+          <span class="price">$15.00</span>
+          <button class="btn">Add to Cart</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL POPUP -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <img id="modalImage">
+      <h2 id="modalTitle"></h2>
+      <button class="close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Accessory Store</p>
+    <div class="footer-icons">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+    </div>
+  </footer>
+
+  <!-- INTERNAL JAVASCRIPT -->
+  <script>
+    function searchProducts() {
+      let filter = document.getElementById("searchBar").value.toLowerCase();
+      let products = document.querySelectorAll(".product");
+
+      products.forEach(product => {
+        let text = product.innerText.toLowerCase();
+        product.style.display = text.includes(filter) ? "" : "none";
+      });
+    }
+
+    function openModal(title, img) {
+      document.getElementById("modalTitle").innerText = title;
+      document.getElementById("modalImage").src = img;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
